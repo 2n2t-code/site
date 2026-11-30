@@ -705,6 +705,10 @@ content:
           - name: notes
             label: Notes (optional)
             type: text
+          - name: cover
+            label: Album cover (optional)
+            type: image
+            description: "Shown above the player instead of Bandcamp's artwork. Use it when the tracks have their own artwork on Bandcamp, which the player would otherwise show. A square image works best."
           - name: bandcamp
             label: Bandcamp embed code
             type: text

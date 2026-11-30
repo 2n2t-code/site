@@ -1459,3 +1459,7 @@ body[data-page="music"] .page-intro h1 {
 /* Video Production: header centred. */
 body[data-page="film"] .vp-intro { text-align: center; }
 body[data-page="film"] .vp-intro p:last-child, body[data-page="film"] .vp-intro #vp-intro { margin-left: auto; margin-right: auto; }
+
+/* Music: your own album cover above a Bandcamp player that has no artwork. */
+.release-cover { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; background: var(--color-surface); }
+.release-cover + .bandcamp { border-top-left-radius: 0; border-top-right-radius: 0; margin-top: 0; }

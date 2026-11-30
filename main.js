@@ -1536,9 +1536,13 @@
     // Use the height Bandcamp chose for this release, so the artwork fits exactly.
     var h = code.match(/height:\s*(\d+)px/);
     var height = tracklist ? (h && +h[1] > 500 ? +h[1] : 720) : 442;
+    // With your own cover image (Album cover in the CMS), the player shows no
+    // artwork (Bandcamp would show each track's own art), so it's 350px shorter.
+    var noArt = !!t.cover;
+    if (noArt) height = Math.max(120, height - 350);
     var src = "https://bandcamp.com/EmbeddedPlayer/" + ids.join("/") +
       "/size=large/bgcol=18181b/linkcol=f05a32/tracklist=" + (tracklist ? "true" : "false") +
-      "/transparent=true/";
+      (noArt ? "/artwork=none" : "") + "/transparent=true/";
     return el("iframe", {
       class: "bandcamp",
       src: src,
@@ -1560,6 +1564,7 @@
 
   function trackCard(t) {
     return el("li", { class: "track" + (t.bandcamp ? " track--bandcamp" : "") }, [
+      t.bandcamp && t.cover ? el("img", { class: "release-cover", src: url(t.cover), alt: (t.title || "Release") + " cover", loading: "lazy", decoding: "async" }) : null,
       t.bandcamp ? bandcampPlayer(t) : null,
       el("div", { class: "track-head" }, [el("h3", { text: t.title || "Untitled" })]),
       el("p", { class: "meta", text: metaLine(t, ["artist", "year", "duration"]) }),
